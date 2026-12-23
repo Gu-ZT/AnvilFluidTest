@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "anvilfluidtest:block/large_fluid_tank" }
+  }
+}

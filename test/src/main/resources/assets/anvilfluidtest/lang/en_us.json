@@ -1,0 +1,12 @@
+{
+  "itemGroup.anvilfluidtest.fluid_tests": "Anvil Fluid Tests",
+  "block.anvilfluidtest.fluid_tank": "Fluid Tank",
+  "block.anvilfluidtest.large_fluid_tank": "Large Fluid Tank",
+  "block.anvilfluidtest.pipe": "Fluid Pipe",
+  "block.anvilfluidtest.pump": "Redstone Fluid Pump",
+  "block.anvilfluidtest.test_gas": "Test Gas",
+  "item.anvilfluidtest.water_test_bottle": "Water Test Bottle",
+  "item.anvilfluidtest.lava_test_bottle": "Lava Test Bottle",
+  "item.anvilfluidtest.gas_test_bottle": "Gas Test Bottle",
+  "item.anvilfluidtest.fluid_probe": "Fluid Network Probe"
+}

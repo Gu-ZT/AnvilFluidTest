@@ -1,0 +1,12 @@
+{
+  "itemGroup.anvilfluidtest.fluid_tests": "流体系统测试",
+  "block.anvilfluidtest.fluid_tank": "流体储罐",
+  "block.anvilfluidtest.large_fluid_tank": "大型流体储罐",
+  "block.anvilfluidtest.pipe": "流体管道",
+  "block.anvilfluidtest.pump": "红石流体泵",
+  "block.anvilfluidtest.test_gas": "测试气体",
+  "item.anvilfluidtest.water_test_bottle": "水测试瓶",
+  "item.anvilfluidtest.lava_test_bottle": "熔岩测试瓶",
+  "item.anvilfluidtest.gas_test_bottle": "气体测试瓶",
+  "item.anvilfluidtest.fluid_probe": "流体管网探针"
+}
