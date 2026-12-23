@@ -45,6 +45,15 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        debugClient {
+            client()
+            gameDirectory = project.layout.projectDirectory.dir('run')
+            programArgument '--quickPlaySingleplayer'
+            programArgument 'New World'
+            systemProperty 'anvilfluidtest.auto_test', 'true'
+            jvmArgument '-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005'
+        }
+
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
