@@ -151,6 +151,32 @@ public final class FluidStorage {
     }
 
     /**
+     * 从储罐提取与目标堆具有相同流体和组件的流体。
+     *
+     * @param target 目标流体堆
+     * @param amount 最大提取量
+     * @return 实际提取的流体堆
+     */
+    public FluidStack extract(FluidStack target, int amount) {
+        if (target == null || target.isEmpty() || amount <= 0) {
+            return FluidStack.EMPTY;
+        }
+        int index = this.find(target);
+        if (index < 0) {
+            return FluidStack.EMPTY;
+        }
+        FluidStack stored = this.fluids.get(index);
+        int extracted = Math.min(amount, stored.getAmount());
+        FluidStack result = stored.copyWithAmount(extracted);
+        stored.shrink(extracted);
+        if (stored.isEmpty()) {
+            this.fluids.remove(index);
+        }
+        this.changeListener.run();
+        return result;
+    }
+
+    /**
      * 从储罐提取任意一种非空流体。
      *
      * @param amount 最大提取量
@@ -199,6 +225,14 @@ public final class FluidStorage {
                 this.insertWithoutCallback(fluid);
             }
         });
+        this.changeListener.run();
+    }
+
+    void restore(List<FluidStack> contents) {
+        this.fluids.clear();
+        for (FluidStack fluid : contents) {
+            this.insertWithoutCallback(fluid);
+        }
         this.changeListener.run();
     }
 

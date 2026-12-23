@@ -1,11 +1,10 @@
 package dev.guzt.anvilfluidtest.item;
 
-import dev.anvilcraft.lib.v2.rpc.RPC;
-import dev.anvilcraft.lib.v2.rpc.RpcTarget;
 import dev.guzt.anvilfluid.api.FluidClientState;
-import dev.guzt.anvilfluid.rpc.FluidDiagnosticsRpc;
-import net.minecraft.client.Minecraft;
+import dev.guzt.anvilfluidtest.client.FluidProbeClient;
 import net.minecraft.network.chat.Component;
+import dev.anvilcraft.lib.v2.util.DistExecutor;
+import net.neoforged.api.distmarker.Dist;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -30,10 +29,7 @@ public final class FluidProbeItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide()) {
             player.sendSystemMessage(Component.literal(FluidClientState.summary()));
-            RPC.invoke(RpcTarget.server(), FluidDiagnosticsRpc::networkSummary)
-                .thenAccept(summary -> Minecraft.getInstance().execute(() ->
-                    player.sendSystemMessage(Component.literal("RPC: " + summary))
-                ));
+            DistExecutor.run(Dist.CLIENT, () -> () -> FluidProbeClient.requestSummary(player));
         }
         return InteractionResult.SUCCESS;
     }

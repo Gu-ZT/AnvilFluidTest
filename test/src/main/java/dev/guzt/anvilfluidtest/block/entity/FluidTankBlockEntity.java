@@ -3,6 +3,7 @@ package dev.guzt.anvilfluidtest.block.entity;
 import dev.guzt.anvilfluid.api.FluidEndpoint;
 import dev.guzt.anvilfluid.api.FluidNetworkManager;
 import dev.guzt.anvilfluid.api.FluidStorage;
+import dev.guzt.anvilfluid.api.FluidStorageHandler;
 import dev.guzt.anvilfluidtest.init.TestBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +24,7 @@ public class FluidTankBlockEntity extends BlockEntity implements FluidEndpoint {
     /** 小型储罐容量，单位为毫桶。 */
     public static final int CAPACITY = 8000;
     private final FluidStorage storage;
+    private final FluidStorageHandler fluidHandler;
 
     /**
      * 创建小型储罐方块实体。
@@ -50,6 +52,7 @@ public class FluidTankBlockEntity extends BlockEntity implements FluidEndpoint {
     ) {
         super(type, pos, state);
         this.storage = new FluidStorage(capacity, this::onStorageChanged);
+        this.fluidHandler = new FluidStorageHandler(this.storage);
     }
 
     /**
@@ -69,6 +72,15 @@ public class FluidTankBlockEntity extends BlockEntity implements FluidEndpoint {
     @Override
     public FluidStorage storage() {
         return this.storage;
+    }
+
+    /**
+     * 返回标准 NeoForge 流体能力适配器。
+     *
+     * @return 流体能力适配器
+     */
+    public FluidStorageHandler fluidHandler() {
+        return this.fluidHandler;
     }
 
     /**

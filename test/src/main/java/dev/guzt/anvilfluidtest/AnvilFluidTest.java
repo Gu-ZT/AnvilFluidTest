@@ -11,6 +11,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
  * Anvil Fluid Test 客户端测试模组入口。
@@ -32,6 +34,7 @@ public final class AnvilFluidTest {
         TestBlockEntities.register(modEventBus);
         TestItemGroups.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
+        modEventBus.addListener(this::registerCapabilities);
     }
 
     private void onCommonSetup(FMLCommonSetupEvent event) {
@@ -40,5 +43,18 @@ public final class AnvilFluidTest {
             FluidPropertiesRegistry.register(Fluids.LAVA, new FluidProperties(3000, false, 0));
             FluidPropertiesRegistry.register(TestFluids.TEST_GAS.get(), new FluidProperties(0.1, true, 200));
         });
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+            Capabilities.Fluid.BLOCK,
+            TestBlockEntities.FLUID_TANK.get(),
+            (blockEntity, side) -> blockEntity.fluidHandler()
+        );
+        event.registerBlockEntity(
+            Capabilities.Fluid.BLOCK,
+            TestBlockEntities.LARGE_FLUID_TANK.get(),
+            (blockEntity, side) -> blockEntity.fluidHandler()
+        );
     }
 }
