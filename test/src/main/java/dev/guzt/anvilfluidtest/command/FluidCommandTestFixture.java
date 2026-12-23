@@ -74,9 +74,9 @@ final class FluidCommandTestFixture {
             FluidTankBlockEntity pumpTarget = this.tankAt(this.pumpTargetPosition);
             FluidTankBlockEntity gasSource = this.tankAt(this.gasSourcePosition);
             FluidTankBlockEntity gasTarget = this.tankAt(this.gasTargetPosition);
-            if (pumpSource.storage().layers().isEmpty()
-                || pumpSource.storage().layers().get(0).fluid().getFluid() != Fluids.LAVA) {
-                return new FluidCommandTestVerification(false, "密度分层失败：熔岩没有位于底层。" + this.describePair(pumpSource, pumpTarget));
+            if (pumpTarget.storage().layers().isEmpty()
+                || pumpTarget.storage().layers().get(0).fluid().getFluid() != Fluids.LAVA) {
+                return new FluidCommandTestVerification(false, "密度分层失败：输送后的目标储罐中熔岩没有位于底层。" + this.describePair(pumpSource, pumpTarget));
             }
             if (pumpTarget.storage().amountOf(Fluids.WATER) <= 0) {
                 return new FluidCommandTestVerification(false, "红石泵输送失败：目标储罐没有水。" + this.describePair(pumpSource, pumpTarget));

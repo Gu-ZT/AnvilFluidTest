@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "anvilfluidtest:item/lava_test_bottle"
+  }
+}
