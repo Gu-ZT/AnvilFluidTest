@@ -6,6 +6,8 @@ import dev.guzt.anvilfluidtest.block.LargeFluidTankBlock;
 import dev.guzt.anvilfluidtest.block.PipeBlock;
 import dev.guzt.anvilfluidtest.block.PumpBlock;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
@@ -22,25 +24,25 @@ public final class TestBlocks {
     /** 小型储罐。 */
     public static final DeferredHolder<Block, FluidTankBlock> FLUID_TANK = BLOCKS.register(
         "fluid_tank",
-        () -> new FluidTankBlock(metalProperties())
+        () -> new FluidTankBlock(metalProperties("fluid_tank"))
     );
 
     /** 大型储罐。 */
     public static final DeferredHolder<Block, LargeFluidTankBlock> LARGE_FLUID_TANK = BLOCKS.register(
         "large_fluid_tank",
-        () -> new LargeFluidTankBlock(metalProperties())
+        () -> new LargeFluidTankBlock(metalProperties("large_fluid_tank"))
     );
 
     /** 流体管道。 */
     public static final DeferredHolder<Block, PipeBlock> PIPE = BLOCKS.register(
         "pipe",
-        () -> new PipeBlock(metalProperties().noOcclusion())
+        () -> new PipeBlock(metalProperties("pipe").noOcclusion())
     );
 
     /** 红石泵。 */
     public static final DeferredHolder<Block, PumpBlock> PUMP = BLOCKS.register(
         "pump",
-        () -> new PumpBlock(metalProperties().noOcclusion())
+        () -> new PumpBlock(metalProperties("pump").noOcclusion())
     );
 
     private TestBlocks() {
@@ -55,8 +57,11 @@ public final class TestBlocks {
         BLOCKS.register(modEventBus);
     }
 
-    private static BlockBehaviour.Properties metalProperties() {
-        return BlockBehaviour.Properties.of().strength(2.0F);
+    private static BlockBehaviour.Properties metalProperties(String name) {
+        ResourceKey<Block> key = ResourceKey.create(
+            Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(AnvilFluidTest.MOD_ID, name)
+        );
+        return BlockBehaviour.Properties.of().setId(key).strength(2.0F);
     }
 }
-

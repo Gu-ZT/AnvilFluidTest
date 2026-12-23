@@ -18,19 +18,21 @@ public final class FluidTestBottleItem extends Item {
     /**
      * 创建流体测试瓶。
      *
+     * @param properties 物品属性，必须包含注册标识符
      * @param fluid 测试瓶提供的流体
      */
-    public FluidTestBottleItem(Fluid fluid) {
-        this(() -> fluid);
+    public FluidTestBottleItem(Properties properties, Fluid fluid) {
+        this(properties, () -> fluid);
     }
 
     /**
      * 创建延迟解析流体的测试瓶。
      *
+     * @param properties 物品属性，必须包含注册标识符
      * @param fluid 测试瓶提供的流体供应器
      */
-    public FluidTestBottleItem(Supplier<? extends Fluid> fluid) {
-        super(new Properties().stacksTo(16));
+    public FluidTestBottleItem(Properties properties, Supplier<? extends Fluid> fluid) {
+        super(properties.stacksTo(16));
         this.fluid = fluid;
     }
 
@@ -51,7 +53,7 @@ public final class FluidTestBottleItem extends Item {
         }
         if (!context.getLevel().isClientSide() && tank.insert(this.createFluidStack())) {
             ItemStack stack = context.getItemInHand();
-            if (!context.getPlayer().getAbilities().instabuild) {
+            if (context.getPlayer() != null && !context.getPlayer().getAbilities().instabuild) {
                 stack.shrink(1);
             }
         }

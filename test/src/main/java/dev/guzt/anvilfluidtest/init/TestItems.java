@@ -4,6 +4,8 @@ import dev.guzt.anvilfluidtest.AnvilFluidTest;
 import dev.guzt.anvilfluidtest.item.FluidProbeItem;
 import dev.guzt.anvilfluidtest.item.FluidTestBottleItem;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluids;
@@ -21,49 +23,49 @@ public final class TestItems {
     /** 小型储罐物品。 */
     public static final DeferredHolder<Item, BlockItem> FLUID_TANK = ITEMS.register(
         "fluid_tank",
-        () -> new BlockItem(TestBlocks.FLUID_TANK.get(), new Item.Properties())
+        () -> new BlockItem(TestBlocks.FLUID_TANK.get(), itemProperties("fluid_tank"))
     );
 
     /** 大型储罐物品。 */
     public static final DeferredHolder<Item, BlockItem> LARGE_FLUID_TANK = ITEMS.register(
         "large_fluid_tank",
-        () -> new BlockItem(TestBlocks.LARGE_FLUID_TANK.get(), new Item.Properties())
+        () -> new BlockItem(TestBlocks.LARGE_FLUID_TANK.get(), itemProperties("large_fluid_tank"))
     );
 
     /** 管道物品。 */
     public static final DeferredHolder<Item, BlockItem> PIPE = ITEMS.register(
         "pipe",
-        () -> new BlockItem(TestBlocks.PIPE.get(), new Item.Properties())
+        () -> new BlockItem(TestBlocks.PIPE.get(), itemProperties("pipe"))
     );
 
     /** 泵物品。 */
     public static final DeferredHolder<Item, BlockItem> PUMP = ITEMS.register(
         "pump",
-        () -> new BlockItem(TestBlocks.PUMP.get(), new Item.Properties())
+        () -> new BlockItem(TestBlocks.PUMP.get(), itemProperties("pump"))
     );
 
     /** 水测试瓶。 */
     public static final DeferredHolder<Item, FluidTestBottleItem> WATER_TEST_BOTTLE = ITEMS.register(
         "water_test_bottle",
-        () -> new FluidTestBottleItem(Fluids.WATER)
+        () -> new FluidTestBottleItem(itemProperties("water_test_bottle"), Fluids.WATER)
     );
 
     /** 熔岩测试瓶。 */
     public static final DeferredHolder<Item, FluidTestBottleItem> LAVA_TEST_BOTTLE = ITEMS.register(
         "lava_test_bottle",
-        () -> new FluidTestBottleItem(Fluids.LAVA)
+        () -> new FluidTestBottleItem(itemProperties("lava_test_bottle"), Fluids.LAVA)
     );
 
     /** 气体测试瓶。 */
     public static final DeferredHolder<Item, FluidTestBottleItem> GAS_TEST_BOTTLE = ITEMS.register(
         "gas_test_bottle",
-        () -> new FluidTestBottleItem(TestFluids.TEST_GAS)
+        () -> new FluidTestBottleItem(itemProperties("gas_test_bottle"), TestFluids.TEST_GAS)
     );
 
     /** 管网诊断物品。 */
     public static final DeferredHolder<Item, FluidProbeItem> PROBE = ITEMS.register(
         "fluid_probe",
-        () -> new FluidProbeItem(new Item.Properties().stacksTo(1))
+        () -> new FluidProbeItem(itemProperties("fluid_probe").stacksTo(1))
     );
 
     private TestItems() {
@@ -76,5 +78,13 @@ public final class TestItems {
      */
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
+    }
+
+    private static Item.Properties itemProperties(String name) {
+        ResourceKey<Item> key = ResourceKey.create(
+            Registries.ITEM,
+            Identifier.fromNamespaceAndPath(AnvilFluidTest.MOD_ID, name)
+        );
+        return new Item.Properties().setId(key);
     }
 }

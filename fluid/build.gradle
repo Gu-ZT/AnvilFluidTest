@@ -46,3 +46,24 @@ idea {
         downloadJavadoc = true
     }
 }
+
+def modResourceProperties = [
+    minecraft_version: providers.gradleProperty('minecraft_version').get(),
+    minecraft_version_range: providers.gradleProperty('minecraft_version_range').get(),
+    neo_version: providers.gradleProperty('neo_version').get(),
+    neo_version_range: providers.gradleProperty('neo_version_range').get(),
+    loader_version_range: providers.gradleProperty('loader_version_range').get(),
+    mod_id: 'anvilfluid',
+    mod_name: 'Anvil Fluid',
+    mod_license: 'ARR',
+    mod_version: project.version.toString(),
+    anvillib_version: providers.gradleProperty('anvillib_version').get(),
+    mod_description: 'AnvilCraft fluid system extraction experiment.'
+]
+
+processResources {
+    inputs.properties(modResourceProperties)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modResourceProperties)
+    }
+}
