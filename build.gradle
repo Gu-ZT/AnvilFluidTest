@@ -1,0 +1,25 @@
+plugins {
+    id 'base'
+}
+
+group = providers.gradleProperty('maven_group').get()
+version = providers.gradleProperty('mod_version').get()
+
+allprojects {
+    group = rootProject.group
+    version = rootProject.version
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven { url = 'https://maven.neoforged.net/releases' }
+        maven {
+            name = 'Cjsah Maven'
+            url = 'https://server.cjsah.net:1002/maven/releases/'
+            content {
+                includeGroup 'dev.anvilcraft.lib'
+                includeGroup 'dev.anvilcraft.resource'
+            }
+        }
+    }
+}

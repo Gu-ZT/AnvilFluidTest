@@ -1,0 +1,9 @@
+[versions]
+modDevGradle = "2.0.151"
+anvillib = "2.0.1+snapshot.756"
+
+[libraries]
+anvillib = { group = "dev.anvilcraft.lib", name = "anvillib-neoforge-26.4", version.ref = "anvillib" }
+
+[plugins]
+modDevGradle = { id = "net.neoforged.moddev", version.ref = "modDevGradle" }

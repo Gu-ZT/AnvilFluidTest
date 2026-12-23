@@ -1,0 +1,69 @@
+plugins {
+    id 'java-library'
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    alias libs.plugins.modDevGradle
+}
+
+group = rootProject.group
+version = rootProject.version
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(providers.gradleProperty('java_version').get().toInteger())
+compileJava.options.encoding = 'UTF-8'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+    maven {
+        name = 'Cjsah Maven'
+        url = 'https://server.cjsah.net:1002/maven/releases/'
+        content {
+            includeGroup 'dev.anvilcraft.lib'
+            includeGroup 'dev.anvilcraft.resource'
+        }
+    }
+}
+
+dependencies {
+    implementation(project(':fluid'))
+}
+
+neoForge {
+    version = providers.gradleProperty('neo_version').get()
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+
+    mods {
+        anvilfluidtest {
+            sourceSet(sourceSets.main)
+        }
+        anvilfluid {
+            sourceSet(project(':fluid').sourceSets.main)
+        }
+    }
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
