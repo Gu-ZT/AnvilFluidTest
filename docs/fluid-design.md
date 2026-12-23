@@ -32,3 +32,15 @@
 
 - [PigeonPlus](https://github.com/PigeonNian/PigeonPlus)，参考红石启动泵、气体流体和管网扫描适配。
 - [Anvilcraft-Plasticraft](https://github.com/WhereisFff/Anvilcraft-Plasticraft)，参考流体层数据和气体相关处理。
+
+## 可扩展性与 `enum` 边界
+
+本实验不为流体类别、泵模式或管网节点类型定义业务 `enum`。这些概念由可注册对象表达：
+
+- 流体本身使用 Minecraft 的 `Fluid` 注册表对象作为键；密度、气体标志和扩散速率由 `FluidPropertiesRegistry` 绑定到具体流体。
+- 测试流体、方块、物品和方块实体使用 NeoForge `DeferredRegister` 注册，新增内容不需要修改既有分支逻辑。
+- 网络包使用 AnvilLib 的包类型注册和 RPC 扫描，不通过固定的包编号 `enum` 分派。
+
+代码中保留的 `Direction` 与 `EnumProperty<Direction>` 属于 Minecraft 原生空间类型：方块状态、`BlockPos.relative` 和邻接扫描都要求使用它们。泵的朝向和管网 BFS 中的六向遍历不是流体业务分类，替换成自定义枚举或字符串反而会削弱与 Minecraft 方块系统的兼容性。因此本次审查不对这些原生空间类型做伪装式替换。
+
+后续若增加泵模式、传输策略、介质相态或其他业务概念，应优先新增可注册接口/对象和 `ResourceLocation` 标识，并通过注册表查询行为，而不是扩展 `enum` 或加入大型 `switch`。
