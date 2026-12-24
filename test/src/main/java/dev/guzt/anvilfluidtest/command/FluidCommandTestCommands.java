@@ -1,27 +1,23 @@
 package dev.guzt.anvilfluidtest.command;
 
-import dev.guzt.anvilfluidtest.AnvilFluidTest;
 import com.mojang.brigadier.CommandDispatcher;
+import dev.guzt.anvilfluidtest.AnvilFluidTest;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/**
- * 注册流体管网命令驱动测试。
- */
+/// 注册流体管网命令驱动测试。
 @EventBusSubscriber(modid = AnvilFluidTest.MOD_ID)
 public final class FluidCommandTestCommands {
     private FluidCommandTestCommands() {
     }
 
-    /**
-     * 注册流体管网测试命令。
-     *
-     * @param event 命令注册事件
-     */
+    /// 注册流体管网测试命令。
+    ///
+    /// @param event 命令注册事件
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();

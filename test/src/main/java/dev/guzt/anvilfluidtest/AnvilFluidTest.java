@@ -14,19 +14,15 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-/**
- * Anvil Fluid Test 客户端测试模组入口。
- */
+/// Anvil Fluid Test 客户端测试模组入口。
 @Mod(AnvilFluidTest.MOD_ID)
 public final class AnvilFluidTest {
-    /** 模组标识符。 */
+    /// 模组标识符。
     public static final String MOD_ID = "anvilfluidtest";
 
-    /**
-     * 创建客户端测试模组入口并注册测试内容。
-     *
-     * @param modEventBus NeoForge 模组事件总线
-     */
+    /// 创建客户端测试模组入口并注册测试内容。
+    ///
+    /// @param modEventBus NeoForge 模组事件总线
     public AnvilFluidTest(IEventBus modEventBus) {
         TestFluids.register(modEventBus);
         TestBlocks.register(modEventBus);

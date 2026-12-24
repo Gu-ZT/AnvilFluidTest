@@ -4,10 +4,10 @@ import com.mojang.logging.LogUtils;
 import dev.guzt.anvilfluid.api.FluidNetworkManager;
 import dev.guzt.anvilfluidtest.AnvilFluidTest;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.BlockPos;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -17,9 +17,7 @@ import org.slf4j.Logger;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-/**
- * 执行并汇总流体管网命令测试。
- */
+/// 执行并汇总流体管网命令测试。
 @EventBusSubscriber(modid = AnvilFluidTest.MOD_ID)
 public final class FluidCommandTestRunner {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -32,32 +30,26 @@ public final class FluidCommandTestRunner {
     private FluidCommandTestRunner() {
     }
 
-    /**
-     * 创建测试结构并填充测试流体。
-     *
-     * @param source 命令来源
-     * @return 命令结果
-     */
+    /// 创建测试结构并填充测试流体。
+    ///
+    /// @param source 命令来源
+    /// @return 命令结果
     public static int setup(CommandSourceStack source) {
         return INSTANCE.prepare(source);
     }
 
-    /**
-     * 检查上一次创建的测试结构。
-     *
-     * @param source 命令来源
-     * @return 命令结果
-     */
+    /// 检查上一次创建的测试结构。
+    ///
+    /// @param source 命令来源
+    /// @return 命令结果
     public static int verify(CommandSourceStack source) {
         return INSTANCE.verifyFixture(source);
     }
 
-    /**
-     * 创建测试结构并在服务端刻中完成异步检查。
-     *
-     * @param source 命令来源
-     * @return 命令结果
-     */
+    /// 创建测试结构并在服务端刻中完成异步检查。
+    ///
+    /// @param source 命令来源
+    /// @return 命令结果
     public static int run(CommandSourceStack source) {
         int result = INSTANCE.prepare(source);
         if (result == 0) {
@@ -77,21 +69,17 @@ public final class FluidCommandTestRunner {
         return 1;
     }
 
-    /**
-     * 在服务端刻事件中推进待执行的命令测试。
-     *
-     * @param event 服务端刻事件
-     */
+    /// 在服务端刻事件中推进待执行的命令测试。
+    ///
+    /// @param event 服务端刻事件
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         INSTANCE.tick(event.getServer());
     }
 
-    /**
-     * 清理服务端关闭时的测试状态。
-     *
-     * @param event 服务端停止事件
-     */
+    /// 清理服务端关闭时的测试状态。
+    ///
+    /// @param event 服务端停止事件
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         INSTANCE.fixtures.remove(event.getServer());
@@ -122,7 +110,7 @@ public final class FluidCommandTestRunner {
     private int verifyFixture(CommandSourceStack source) {
         FluidCommandTestFixture fixture = this.fixtures.get(source.getServer());
         if (fixture == null) {
-            this.reportFailure(source, "没有可检查的流体管网测试结构，请先执行 /anvilfluidtest network setup。" );
+            this.reportFailure(source, "没有可检查的流体管网测试结构，请先执行 /anvilfluidtest network setup。");
             return 0;
         }
         return this.reportVerification(source, fixture.verify());

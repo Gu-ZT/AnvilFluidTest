@@ -9,9 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.slf4j.Logger;
 
-/**
- * 在调试客户端进入世界后自动发送流体管网命令测试。
- */
+/// 在调试客户端进入世界后自动发送流体管网命令测试。
 @EventBusSubscriber(modid = AnvilFluidTest.MOD_ID, value = Dist.CLIENT)
 public final class FluidClientCommandRunner {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -20,11 +18,9 @@ public final class FluidClientCommandRunner {
     private FluidClientCommandRunner() {
     }
 
-    /**
-     * 在启用调试系统属性且客户端玩家已连接时发送一次测试命令。
-     *
-     * @param event 客户端刻事件
-     */
+    /// 在启用调试系统属性且客户端玩家已连接时发送一次测试命令。
+    ///
+    /// @param event 客户端刻事件
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         if (!Boolean.getBoolean("anvilfluidtest.auto_test") || commandSent) {

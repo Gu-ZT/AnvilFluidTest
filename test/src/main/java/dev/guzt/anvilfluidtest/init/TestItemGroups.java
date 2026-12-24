@@ -8,16 +8,14 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * 注册流体系统测试物品栏。
- */
+/// 注册流体系统测试物品栏。
 public final class TestItemGroups {
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(
         Registries.CREATIVE_MODE_TAB,
         AnvilFluidTest.MOD_ID
     );
 
-    /** 流体系统测试物品栏。 */
+    /// 流体系统测试物品栏。
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FLUID_TESTS = TABS.register(
         "fluid_tests",
         () -> CreativeModeTab.builder()
@@ -39,11 +37,9 @@ public final class TestItemGroups {
     private TestItemGroups() {
     }
 
-    /**
-     * 将物品栏注册器绑定到模组事件总线。
-     *
-     * @param modEventBus NeoForge 模组事件总线
-     */
+    /// 将物品栏注册器绑定到模组事件总线。
+    ///
+    /// @param modEventBus NeoForge 模组事件总线
     public static void register(IEventBus modEventBus) {
         TABS.register(modEventBus);
     }

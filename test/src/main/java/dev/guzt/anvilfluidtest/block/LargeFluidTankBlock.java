@@ -12,15 +12,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 容量更高的实验大型储罐。
- */
+/// 容量更高的实验大型储罐。
 public final class LargeFluidTankBlock extends FluidTankBlock {
-    /**
-     * 创建大型储罐方块。
-     *
-     * @param properties 方块属性
-     */
+    /// 创建大型储罐方块。
+    ///
+    /// @param properties 方块属性
     public LargeFluidTankBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }

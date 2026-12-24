@@ -15,10 +15,11 @@ AnvilFluidTest 是面向 Minecraft 26.4.1、NeoForge 26.4.1.3-beta 的流体系�
 项目遵循砧艺 `style.xml` 的 Java 格式，并额外遵守以下规则：
 
 1. 静态内部类全部提取为顶层类型，其他内部类保持最少使用。
-2. `fluid` 模块的公开类型和公开方法使用 Markdown 风格 Javadoc。
+2. 所有公开类型以及公开或接口内的非 `@Override` 方法与构造器使用 `///` Markdown Javadoc。
 3. 除纯数学算法外，避免复杂三元运算符和位运算。
 
 本项目使用 ARR（All Rights Reserved）许可。
+
 ## 命令驱动客户端测试
 
 `test` 模块提供三个服务端命令，适合在调试客户端或专用服务端中直接执行：

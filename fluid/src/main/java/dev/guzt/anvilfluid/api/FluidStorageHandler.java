@@ -8,22 +8,18 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import java.util.List;
 
-/**
- * 将 {@link FluidStorage} 适配为 NeoForge 26.4 的流体传输能力。
- *
- * <p>NeoForge 26.4 使用 {@link ResourceHandler} 和事务上下文替代旧版
- * {@code IFluidHandler}。该适配器将每种已存储流体映射为一个虚拟索引，
- * 插入和提取仍然由底层 {@link FluidStorage} 负责，并继续遵循总容量限制和密度分层规则。</p>
- */
+/// 将 `FluidStorage` 适配为 NeoForge 26.4 的流体传输能力。
+///
+/// NeoForge 26.4 使用 `ResourceHandler` 和事务上下文替代旧版 `IFluidHandler`。
+/// 该适配器将每种已存储流体映射为一个虚拟索引，插入和提取由底层 `FluidStorage` 负责，
+/// 并继续遵循总容量限制和密度分层规则。
 public final class FluidStorageHandler extends SnapshotJournal<List<FluidStack>>
     implements ResourceHandler<FluidResource> {
     private final FluidStorage storage;
 
-    /**
-     * 创建流体传输能力适配器。
-     *
-     * @param storage 要适配的流体存储器
-     */
+    /// 创建流体传输能力适配器。
+    ///
+    /// @param storage 要适配的流体存储器
     public FluidStorageHandler(FluidStorage storage) {
         if (storage == null) {
             throw new IllegalArgumentException("Fluid storage must not be null");
@@ -31,31 +27,25 @@ public final class FluidStorageHandler extends SnapshotJournal<List<FluidStack>>
         this.storage = storage;
     }
 
-    /**
-     * 返回适配器绑定的流体存储器。
-     *
-     * @return 流体存储器
-     */
+    /// 返回适配器绑定的流体存储器。
+    ///
+    /// @return 流体存储器
     public FluidStorage storage() {
         return this.storage;
     }
 
-    /**
-     * 返回当前虚拟流体索引数量。
-     *
-     * @return 至少为一个的虚拟索引数量
-     */
+    /// 返回当前虚拟流体索引数量。
+    ///
+    /// @return 至少为一个的虚拟索引数量
     @Override
     public int size() {
         return Math.max(1, this.storage.fluids().size());
     }
 
-    /**
-     * 返回指定索引的流体资源。
-     *
-     * @param index 虚拟流体索引
-     * @return 对应资源；索引无效时返回空资源
-     */
+    /// 返回指定索引的流体资源。
+    ///
+    /// @param index 虚拟流体索引
+    /// @return 对应资源；索引无效时返回空资源
     @Override
     public FluidResource getResource(int index) {
         FluidStack fluid = this.fluidAt(index);
@@ -65,24 +55,20 @@ public final class FluidStorageHandler extends SnapshotJournal<List<FluidStack>>
         return FluidResource.of(fluid);
     }
 
-    /**
-     * 返回指定索引的流体存量。
-     *
-     * @param index 虚拟流体索引
-     * @return 流体存量
-     */
+    /// 返回指定索引的流体存量。
+    ///
+    /// @param index 虚拟流体索引
+    /// @return 流体存量
     @Override
     public long getAmountAsLong(int index) {
         return this.fluidAt(index).getAmount();
     }
 
-    /**
-     * 返回指定索引的总容量提示。
-     *
-     * @param index 虚拟流体索引
-     * @param resource 查询容量的流体资源
-     * @return 总容量；索引无效时返回零
-     */
+    /// 返回指定索引的总容量提示。
+    ///
+    /// @param index 虚拟流体索引
+    /// @param resource 查询容量的流体资源
+    /// @return 总容量；索引无效时返回零
     @Override
     public long getCapacityAsLong(int index, FluidResource resource) {
         if (index < 0 || index >= this.size()) {
@@ -91,27 +77,23 @@ public final class FluidStorageHandler extends SnapshotJournal<List<FluidStack>>
         return this.storage.capacity();
     }
 
-    /**
-     * 判断指定索引是否允许存储目标资源。
-     *
-     * @param index 虚拟流体索引
-     * @param resource 目标流体资源
-     * @return 索引有效且资源非空时返回 {@code true}
-     */
+    /// 判断指定索引是否允许存储目标资源。
+    ///
+    /// @param index 虚拟流体索引
+    /// @param resource 目标流体资源
+    /// @return 索引有效且资源非空时返回 `true`
     @Override
     public boolean isValid(int index, FluidResource resource) {
         return index >= 0 && index < this.size() && resource != null && !resource.isEmpty();
     }
 
-    /**
-     * 在指定索引插入流体。
-     *
-     * @param index 虚拟流体索引
-     * @param resource 待插入的流体资源
-     * @param amount 最大插入量
-     * @param transaction 当前传输事务
-     * @return 实际插入量
-     */
+    /// 在指定索引插入流体。
+    ///
+    /// @param index 虚拟流体索引
+    /// @param resource 待插入的流体资源
+    /// @param amount 最大插入量
+    /// @param transaction 当前传输事务
+    /// @return 实际插入量
     @Override
     public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
         if (amount <= 0 || !this.isValid(index, resource)) {
@@ -121,15 +103,13 @@ public final class FluidStorageHandler extends SnapshotJournal<List<FluidStack>>
         return this.storage.insert(resource.toStack(amount));
     }
 
-    /**
-     * 从指定索引提取流体。
-     *
-     * @param index 虚拟流体索引
-     * @param resource 目标流体资源
-     * @param amount 最大提取量
-     * @param transaction 当前传输事务
-     * @return 实际提取量
-     */
+    /// 从指定索引提取流体。
+    ///
+    /// @param index 虚拟流体索引
+    /// @param resource 目标流体资源
+    /// @param amount 最大提取量
+    /// @param transaction 当前传输事务
+    /// @return 实际提取量
     @Override
     public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
         if (amount <= 0 || !this.isValid(index, resource)) {

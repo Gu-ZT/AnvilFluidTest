@@ -29,9 +29,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.function.Consumer;
 
-/**
- * 在专用 GameTest 服务端回归验证流体层、气体扩散和红石泵。
- */
+/// 在专用 GameTest 服务端回归验证流体层、气体扩散和红石泵。
 @EventBusSubscriber(modid = AnvilFluidTest.MOD_ID)
 public final class FluidGameTests {
     private static final Identifier TEST_ID = Identifier.fromNamespaceAndPath(
@@ -58,11 +56,9 @@ public final class FluidGameTests {
     private FluidGameTests() {
     }
 
-    /**
-     * 注册流体 GameTest 函数。
-     *
-     * @param event 测试函数注册事件
-     */
+    /// 注册流体 GameTest 函数。
+    ///
+    /// @param event 测试函数注册事件
     @SubscribeEvent
     public static void registerFunctions(RegisterEvent event) {
         event.register(
@@ -71,11 +67,9 @@ public final class FluidGameTests {
         );
     }
 
-    /**
-     * 注册流体 GameTest 实例。
-     *
-     * @param event GameTest 注册事件
-     */
+    /// 注册流体 GameTest 实例。
+    ///
+    /// @param event GameTest 注册事件
     @SubscribeEvent
     public static void registerTests(RegisterGameTestsEvent event) {
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(ENVIRONMENT_ID);
@@ -129,9 +123,9 @@ public final class FluidGameTests {
         );
 
         FluidTankBlockEntity pumpSource = helper.getBlockEntity(pumpSourcePos, FluidTankBlockEntity.class);
-        FluidTankBlockEntity pumpTarget = helper.getBlockEntity(pumpTargetPos, FluidTankBlockEntity.class);
+        final FluidTankBlockEntity pumpTarget = helper.getBlockEntity(pumpTargetPos, FluidTankBlockEntity.class);
         FluidTankBlockEntity gasSource = helper.getBlockEntity(gasSourcePos, FluidTankBlockEntity.class);
-        FluidTankBlockEntity gasTarget = helper.getBlockEntity(gasTargetPos, FluidTankBlockEntity.class);
+        final FluidTankBlockEntity gasTarget = helper.getBlockEntity(gasTargetPos, FluidTankBlockEntity.class);
         pumpSource.storage().insert(new FluidStack(Fluids.WATER, 1000));
         pumpSource.storage().insert(new FluidStack(Fluids.LAVA, 1000));
         gasSource.storage().insert(new FluidStack(TestFluids.TEST_GAS.get(), 1000));

@@ -4,35 +4,30 @@ import dev.guzt.anvilfluidtest.block.entity.FluidTankBlockEntity;
 import dev.guzt.anvilfluidtest.init.TestBlockEntities;
 import dev.guzt.anvilfluidtest.item.FluidTestBottleItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * 单方块实验储罐。
- */
+/// 单方块实验储罐。
 public class FluidTankBlock extends BaseEntityBlock {
-    /**
-     * 创建实验储罐方块。
-     *
-     * @param properties 方块属性
-     */
+    /// 创建实验储罐方块。
+    ///
+    /// @param properties 方块属性
     public FluidTankBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }

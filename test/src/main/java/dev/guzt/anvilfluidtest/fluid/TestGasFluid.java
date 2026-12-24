@@ -11,15 +11,11 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/**
- * 不参与原版方块流动的测试气体流体。
- */
+/// 不参与原版方块流动的测试气体流体。
 public final class TestGasFluid extends Fluid {
-    /**
-     * 创建测试气体流体。
-     *
-     * @param properties 流体属性
-     */
+    /// 创建测试气体流体。
+    ///
+    /// @param properties 流体属性
     public TestGasFluid(Properties properties) {
         super(properties);
     }

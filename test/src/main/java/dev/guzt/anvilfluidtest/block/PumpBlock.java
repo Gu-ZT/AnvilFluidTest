@@ -17,23 +17,18 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-
 import org.jspecify.annotations.Nullable;
 
-/**
- * 由红石信号启动的实验流体泵。
- */
+/// 由红石信号启动的实验流体泵。
 public final class PumpBlock extends BaseEntityBlock {
-    /** 泵的水平输出方向。 */
+    /// 泵的水平输出方向。
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    /** 泵是否收到红石信号。 */
+    /// 泵是否收到红石信号。
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-    /**
-     * 创建流体泵方块。
-     *
-     * @param properties 方块属性
-     */
+    /// 创建流体泵方块。
+    ///
+    /// @param properties 方块属性
     public PumpBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any()

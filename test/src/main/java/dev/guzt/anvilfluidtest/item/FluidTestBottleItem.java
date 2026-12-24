@@ -9,38 +9,30 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.function.Supplier;
 
-/**
- * 向测试储罐注入 1000 毫桶流体的测试物品。
- */
+/// 向测试储罐注入 1000 毫桶流体的测试物品。
 public final class FluidTestBottleItem extends Item {
     private final Supplier<? extends Fluid> fluid;
 
-    /**
-     * 创建流体测试瓶。
-     *
-     * @param properties 物品属性，必须包含注册标识符
-     * @param fluid 测试瓶提供的流体
-     */
+    /// 创建流体测试瓶。
+    ///
+    /// @param properties 物品属性，必须包含注册标识符
+    /// @param fluid 测试瓶提供的流体
     public FluidTestBottleItem(Properties properties, Fluid fluid) {
         this(properties, () -> fluid);
     }
 
-    /**
-     * 创建延迟解析流体的测试瓶。
-     *
-     * @param properties 物品属性，必须包含注册标识符
-     * @param fluid 测试瓶提供的流体供应器
-     */
+    /// 创建延迟解析流体的测试瓶。
+    ///
+    /// @param properties 物品属性，必须包含注册标识符
+    /// @param fluid 测试瓶提供的流体供应器
     public FluidTestBottleItem(Properties properties, Supplier<? extends Fluid> fluid) {
         super(properties.stacksTo(16));
         this.fluid = fluid;
     }
 
-    /**
-     * 创建一次注入用的流体堆。
-     *
-     * @return 1000 毫桶流体堆
-     */
+    /// 创建一次注入用的流体堆。
+    ///
+    /// @return 1000 毫桶流体堆
     public FluidStack createFluidStack() {
         return new FluidStack(this.fluid.get(), 1000);
     }
